@@ -4,154 +4,116 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Xếp Tài Taxi Xanh — Sân Bay Cần Thơ</title>
-<meta name="description" content="Xếp Tài Taxi Xanh - Sân bay Cần Thơ. Gộp nhóm chuyến bay chắc chắn xếp được tài. Phát hành bởi CÔNG TY TNHH LAL SOLUTION - m.lal.vn">
-<meta name="theme-color" content="#00a651">
+<meta name="description" content="Xếp Tài Taxi Xanh - Sân bay Cần Thơ. Gộp nhóm chuyến bay chắc chắn xếp được tài. Style Xanh SM. Phát hành bởi CÔNG TY TNHH LAL SOLUTION - m.lal.vn">
+<meta name="theme-color" content="#00A651">
 <script src="https://cdn.tailwindcss.com"></script>
 <style>
   *{-webkit-tap-highlight-color:transparent}
-  body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",system-ui,Segoe UI,Roboto,Arial,sans-serif;background:linear-gradient(180deg,#d8f3e3 0%,#eef7f0 35%,#dbeafe 100%);min-height:100vh}
-  .glass{background:rgba(255,255,255,.68);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);border:1px solid rgba(255,255,255,.85);box-shadow:0 12px 32px rgba(0,80,40,.10), inset 0 1px 0 rgba(255,255,255,.9);border-radius:28px}
-  .glass-green{background:linear-gradient(135deg,rgba(0,166,81,.95),rgba(0,110,55,.95));backdrop-filter:blur(22px) saturate(180%);border:1px solid rgba(255,255,255,.35);box-shadow:0 16px 40px rgba(0,120,60,.28);border-radius:32px}
-  .glass-dark{background:rgba(8,30,20,.92);backdrop-filter:blur(20px);border-radius:999px}
-  .pill{border-radius:999px}
-  .btn{border-radius:18px;padding:12px 14px;font-weight:800;transition:.15s}
+  body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",system-ui,Segoe UI,Roboto,Arial,sans-serif;background:#EFF6F1;color:#111}
+  .card{background:#fff;border-radius:20px;box-shadow:0 2px 12px rgba(0,80,40,.07);border:1px solid #E6F0E9}
+  .header-xanh{background:#00A651;border-radius:0 0 28px 28px}
+  .btn{border-radius:999px;padding:12px 14px;font-weight:800;transition:.15s}
   .btn:active{transform:scale(.97)}
-  .seg{display:flex;background:rgba(255,255,255,.65);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.9);border-radius:999px;padding:4px;gap:4px}
-  .seg button{flex:1;padding:9px 6px;border-radius:999px;font-weight:800;font-size:13px;color:#4f6156}
-  .seg button.active{background:#fff;color:#083d24;box-shadow:0 4px 14px rgba(0,0,0,.12)}
-  .island{width:148px;height:32px;background:#000;border-radius:999px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:700;letter-spacing:.02em}
-  .toggle{width:54px;height:32px;border-radius:999px;background:#00a651;position:relative;cursor:pointer;flex:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
-  .toggle.off{background:#cbd5cf}
-  .toggle::after{content:'';position:absolute;top:3px;left:3px;width:26px;height:26px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 2px 8px rgba(0,0,0,.25)}
-  .toggle.off::after{left:25px}
+  .seg{display:flex;background:#EAF2EC;border-radius:999px;padding:4px;gap:4px}
+  .seg button{flex:1;padding:9px 6px;border-radius:999px;font-weight:800;font-size:13px;color:#4F6156}
+  .seg button.active{background:#00A651;color:#fff;box-shadow:0 4px 12px rgba(0,166,81,.35)}
+  .toggle{width:54px;height:32px;border-radius:999px;background:#fff;position:relative;cursor:pointer;flex:none}
+  .toggle::after{content:'';position:absolute;top:3px;left:3px;width:26px;height:26px;background:#00A651;border-radius:50%;transition:.2s;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+  .toggle.off{background:#CBD5CF}
+  .toggle.off::after{left:25px;background:#888}
   .fab{position:fixed;right:12px;bottom:16px;z-index:50;display:flex;flex-direction:column;gap:8px}
-  .fab a{display:flex;align-items:center;gap:8px;padding:13px 15px;border-radius:999px;font-weight:900;font-size:14px;box-shadow:0 10px 24px rgba(0,0,0,.22);text-decoration:none;backdrop-filter:blur(16px)}
-  .group-cert{background:linear-gradient(135deg,rgba(0,166,81,.95),rgba(0,90,45,.95));color:#fff;border-radius:28px;padding:16px;box-shadow:0 16px 36px rgba(0,120,60,.30)}
-  .group-warn{background:linear-gradient(135deg,#ffe066,#ffc300);color:#3b2a00;border-radius:28px;padding:16px;box-shadow:0 12px 28px rgba(200,150,0,.25)}
-  .group-red{background:linear-gradient(135deg,#ff5a5a,#e5383b);color:#fff;border-radius:28px;padding:16px;box-shadow:0 12px 28px rgba(200,30,30,.25)}
+  .fab a{display:flex;align-items:center;gap:8px;padding:13px 15px;border-radius:999px;font-weight:900;font-size:14px;box-shadow:0 8px 20px rgba(0,0,0,.20);text-decoration:none}
+  .timeline{position:relative;padding-left:22px}
+  .timeline::before{content:'';position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:#D6EBDD}
+  .dot{position:absolute;left:0;top:4px;width:16px;height:16px;border-radius:50%;background:#00A651;border:3px solid #fff;box-shadow:0 0 0 1px #00A651}
+  .group-xanh{background:#00A651;color:#fff;border-radius:22px;padding:16px;box-shadow:0 8px 24px rgba(0,166,81,.28)}
   .chip{font-size:11px;font-weight:800;padding:4px 8px;border-radius:999px}
+  details summary{cursor:pointer;list-style:none}
+  details summary::-webkit-details-marker{display:none}
 </style>
 </head>
 <body>
 <div class="max-w-[540px] mx-auto px-3 pb-32">
-  <!-- DYNAMIC ISLAND -->
-  <div class="flex justify-center pt-2"><div class="island"><span id="clockIsland">--:--:--</span> &nbsp;•&nbsp; <span class="text-[#7CFC9A]">● LIVE</span></div></div>
-
-  <!-- HEADER GLASS GREEN -->
-  <div class="glass-green mt-3 text-white p-5">
+  <div class="header-xanh text-white px-5 pt-4 pb-5 -mx-3">
     <div class="flex items-center justify-between">
-      <span class="bg-white/20 px-3 py-1 rounded-full text-[11px] font-extrabold">● VCA • CẦN THƠ</span>
-      <span id="clock" class="font-black text-[18px]">--:--:--</span>
+      <div class="flex items-center gap-2"><span class="bg-white text-[#00A651] font-black px-3 py-1.5 rounded-full text-[13px]">XANH • XẾP TÀI</span><span class="bg-white/20 px-2.5 py-1 rounded-full text-[11px] font-bold">VCA • CẦN THƠ</span></div>
+      <span id="clock" class="font-black text-[16px]">--:--:--</span>
     </div>
-    <h1 class="mt-3 text-[32px] leading-[1.02] font-black tracking-tight">Xếp Tài<br>Taxi Xanh</h1>
-    <p class="mt-1 text-[13px] font-bold text-[#d6f2e2]">Sân Bay Cần Thơ (VCA) • GitHub Actions tự lấy giờ bay thật mỗi 10 phút</p>
-    <p class="mt-1 text-[12px] text-white/90">m.lal.vn • Phát hành bởi CÔNG TY TNHH LAL SOLUTION</p>
-    <div class="mt-4 bg-white/15 backdrop-blur rounded-[22px] p-3 flex items-center justify-between gap-2">
-      <div>
-        <p class="text-[12px] opacity-90">Tự động cập nhật</p>
-        <p id="autoLabel" class="font-extrabold text-[14px]">BẬT • Mỗi 5 phút</p>
-        <p id="lastUpdate" class="text-[12px] opacity-90">Cập nhật lần cuối: chưa có</p>
-        <p id="fetchStatus" class="text-[12px] font-bold"></p>
-      </div>
-      <div id="toggle" class="toggle" title="Bật / Tắt tự động"></div>
+    <h1 class="mt-3 text-[30px] leading-[1.05] font-black">Xếp Tài Taxi Xanh</h1>
+    <p class="mt-1 text-[13px] text-white/90">Sân Bay Cần Thơ • GitHub Actions tự lấy giờ bay thật mỗi 10 phút</p>
+    <p class="mt-1 text-[12px] text-white/80">m.lal.vn • CÔNG TY TNHH LAL SOLUTION</p>
+    <div class="mt-4 bg-white/15 rounded-2xl p-3 flex items-center justify-between gap-2">
+      <div><p class="text-[12px] opacity-90">Tự động cập nhật</p><p id="autoLabel" class="font-extrabold text-[14px]">BẬT • Mỗi 5 phút</p><p id="lastUpdate" class="text-[12px] opacity-90">Cập nhật lần cuối: chưa có</p><p id="fetchStatus" class="text-[12px] font-bold"></p></div>
+      <div id="toggle" class="toggle"></div>
     </div>
-    <button id="refreshBtn" class="btn mt-3 w-full bg-white text-[#083d24]">↻ Cập nhật ngay</button>
+    <button id="refreshBtn" class="btn mt-3 w-full bg-white text-[#005A2E]">↻ Cập nhật ngay</button>
   </div>
-
-  <!-- KIỂM TRA DỮ LIỆU THẬT -->
-  <div class="glass mt-4 p-4">
-    <h2 class="font-extrabold text-[15px]">🔍 Kiểm tra dữ liệu thật</h2>
-    <p class="text-[13px] text-[#4f6156] mt-1">Nguồn đang dùng: <b id="dbgSource">Chưa lấy</b></p>
-    <p class="text-[13px] text-[#4f6156]">Số chuyến tìm được: <b id="dbgCount">0</b></p>
-    <p class="text-[13px] text-[#4f6156]">Lỗi gần nhất: <b id="dbgError">Không có</b></p>
-    <p class="text-[12px] text-[#66776e] mt-1">Ưu tiên đọc <b>flights.json</b> do GitHub Actions tự cập nhật mỗi 10 phút — cùng domain nên không bị chặn CORS. Nếu hiện ✗ thì dùng ô Dán giờ bay bên dưới.</p>
+  <h2 class="mt-4 text-[16px] font-black">📊 Bao quát hôm nay — <span id="todayDate"></span></h2>
+  <div class="grid grid-cols-2 gap-2 mt-2">
+    <div class="card p-3"><p class="text-[11px] font-bold text-[#66776E]">✈️ CHUYẾN SẮP TỚI</p><p id="ovNext" class="mt-1 font-black text-[16px] leading-tight">--</p><p id="ovNextSub" class="text-[12px] text-[#66776E]">--</p></div>
+    <div class="card p-3"><p class="text-[11px] font-bold text-[#66776E]">✅ NHÓM CHẮC CHẮN</p><p id="ovGroup" class="mt-1 font-black text-[16px] text-[#00A651]">--</p><p id="ovGroupSub" class="text-[12px] text-[#66776E]">--</p></div>
+    <div class="card p-3"><p class="text-[11px] font-bold text-[#66776E]">📋 TỔNG CHUYẾN</p><p id="ovTotal" class="mt-1 font-black text-[16px]">--</p><p class="text-[12px] text-[#66776E]">Hôm nay • VCA</p></div>
+    <div class="card p-3" style="background:#003E1F;color:#fff"><p class="text-[11px] font-bold text-white/70">🚕 NÊN LÊN SÂN BAY</p><p id="ovGo" class="mt-1 font-black text-[20px] text-[#7CFC9A]">--:--</p><p id="ovGoSub" class="text-[12px] text-white/80">Chụp tài lúc --:--</p></div>
   </div>
-
-  <!-- NHÓM CHẮC CHẮN -->
   <div class="mt-5 flex items-end justify-between">
-    <div><h2 class="text-[20px] font-black tracking-tight">✅ Nhóm chắc chắn<br>xếp được tài</h2><p class="text-[12px] text-[#66776e] mt-1">Các chuyến liên tiếp, khoảng trống &lt; 60 phút tự gộp thành 1 nhóm.</p></div>
-    <span id="groupCount" class="bg-[#00a651] text-white px-3 py-1.5 rounded-full text-[12px] font-black">0 nhóm</span>
+    <div><h2 class="text-[18px] font-black">✅ Nhóm chắc chắn xếp được tài</h2><p class="text-[12px] text-[#66776E]">Khoảng trống &lt; 60 phút tự gộp thành 1 nhóm. Đi 1 lần, xếp được nhiều chuyến.</p></div>
+    <span id="groupCount" class="bg-[#00A651] text-white px-3 py-1.5 rounded-full text-[12px] font-black flex-none">0 nhóm</span>
   </div>
   <div id="groups" class="mt-3 space-y-3"></div>
-
-  <!-- NEXT -->
-  <div class="glass mt-4 p-4">
-    <div class="flex justify-between items-center gap-2">
-      <div>
-        <p class="text-[12px] font-bold text-[#66776e]">CHUYẾN SẮP TỚI</p>
-        <p id="nextFlight" class="text-[18px] font-black leading-tight">Đang tải...</p>
-        <p id="nextDetail" class="text-[13px] text-[#66776e]"></p>
-      </div>
-      <div class="text-right flex-none">
-        <p class="text-[11px] font-bold text-[#66776e]">📸 CHỤP TÀI LÚC</p>
-        <p id="nextPhoto" class="text-[22px] font-black text-[#b77900]">--:--</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- SEGMENTED -->
-  <div class="seg mt-4">
+  <div class="seg mt-5">
     <button data-filter="certain" class="active">✅ Chắc chắn</button>
     <button data-filter="all">Tất cả</button>
     <button data-filter="risky">⚠️ Hên xui / Chụp lại</button>
   </div>
-
-  <!-- CALC -->
-  <div class="glass mt-4 p-4">
-    <h2 class="font-extrabold">⚡ Tính nhanh: Giữ bảng hay chụp lại?</h2>
+  <h2 class="mt-4 text-[16px] font-black">🕐 Timeline hôm nay</h2>
+  <div id="list" class="mt-3 space-y-2"></div>
+  <details class="card mt-5 p-4">
+    <summary class="font-extrabold text-[15px] flex justify-between">⚡ Tính nhanh: Giữ bảng hay chụp lại? <span>▾</span></summary>
     <div class="grid grid-cols-2 gap-2 mt-3">
-      <label class="text-[12px] font-bold">Hết khách lúc<input id="calcClear" type="time" value="16:15" class="w-full mt-1 border rounded-2xl px-3 py-2.5 font-bold bg-white/80"></label>
-      <label class="text-[12px] font-bold">Chuyến tiếp theo<input id="calcNext" type="time" value="17:20" class="w-full mt-1 border rounded-2xl px-3 py-2.5 font-bold bg-white/80"></label>
+      <label class="text-[12px] font-bold">Hết khách lúc<input id="calcClear" type="time" value="16:15" class="w-full mt-1 border rounded-2xl px-3 py-2.5 font-bold"></label>
+      <label class="text-[12px] font-bold">Chuyến tiếp theo<input id="calcNext" type="time" value="17:20" class="w-full mt-1 border rounded-2xl px-3 py-2.5 font-bold"></label>
     </div>
-    <button id="calcBtn" class="btn mt-3 w-full bg-[#083d24] text-white">Tính ngay</button>
+    <button id="calcBtn" class="btn mt-3 w-full bg-[#003E1F] text-white">Tính ngay</button>
     <p id="calcOut" class="mt-2 text-center font-bold text-[14px]"></p>
-    <p class="mt-1 text-[12px] text-[#66776e] text-center">ATR72 hết khách sau 35' • A321/A20N/A21N sau 60' • Khoảng trống &lt; 60' = GIỮ BẢNG</p>
-  </div>
-
-  <!-- PASTE -->
-  <div class="glass mt-4 p-4">
-    <h2 class="font-extrabold text-[15px]">📋 Dán giờ bay thật (khi proxy bị chặn)</h2>
-    <p class="text-[12px] text-[#66776e] mt-1">Copy bảng từ Airportia / FlightAware rồi dán vào đây, bấm Cập nhật là app tự đọc.</p>
-    <textarea id="pasteBox" rows="3" placeholder="Dán bảng giờ bay vào đây... Ví dụ: VN1201 Hanoi 09:00 Landed" class="w-full mt-2 border rounded-2xl p-3 text-[13px] bg-white/80"></textarea>
-    <button id="pasteBtn" class="btn mt-2 w-full bg-[#0066cc] text-white">Dán & Cập nhật</button>
+    <p class="mt-1 text-[12px] text-[#66776E] text-center">ATR72 +35' • A321/A20N/A21N +60' • Khoảng trống &lt; 60' = GIỮ BẢNG</p>
+  </details>
+  <details class="card mt-3 p-4">
+    <summary class="font-extrabold text-[15px] flex justify-between">📋 Dán giờ bay thật <span>▾</span></summary>
+    <p class="text-[12px] text-[#66776E] mt-2">Copy bảng từ Airportia / FlightAware rồi dán vào đây.</p>
+    <textarea id="pasteBox" rows="3" placeholder="Ví dụ: VN1201 Hanoi 09:00 Landed" class="w-full mt-2 border rounded-2xl p-3 text-[13px]"></textarea>
+    <button id="pasteBtn" class="btn mt-2 w-full bg-[#0066CC] text-white">Dán & Cập nhật</button>
     <p id="pasteOut" class="mt-2 text-[13px] font-bold"></p>
-  </div>
-
-  <!-- TIMELINE -->
-  <h2 class="mt-5 text-[18px] font-extrabold">Timeline hôm nay — <span id="todayDate"></span></h2>
-  <p class="text-[12px] text-[#66776e]">Mở app là tự cập nhật. Bấm vào chuyến để đánh dấu đã hạ cánh / đang trễ.</p>
-  <div id="list" class="mt-3 space-y-3"></div>
-
-  <div class="glass mt-5 p-4">
+  </details>
+  <details class="card mt-3 p-4">
+    <summary class="font-extrabold text-[15px] flex justify-between">🔍 Kiểm tra dữ liệu thật <span>▾</span></summary>
+    <p class="text-[13px] text-[#4F6156] mt-2">Nguồn: <b id="dbgSource">Chưa lấy</b> • Số chuyến: <b id="dbgCount">0</b> • Lỗi: <b id="dbgError">Không có</b></p>
+    <p class="text-[12px] text-[#66776E] mt-1">Ưu tiên đọc <b>flights.json</b> do GitHub Actions tự cập nhật mỗi 10 phút — cùng domain nên không bị chặn CORS.</p>
+  </details>
+  <div class="card mt-4 p-4">
     <h3 class="font-extrabold">Cách tính trong app</h3>
-    <ul class="mt-2 text-[13px] text-[#4f6156] space-y-1">
-      <li>• ATR72 (Đà Lạt, Côn Đảo, Phú Quốc): hạ cánh + 35 phút = hết khách.</li>
-      <li>• A321 / A20N / A21N (Hà Nội, Đà Nẵng, Hải Phòng): hạ cánh + 60 phút = hết khách.</li>
-      <li>• Khoảng trống = giờ hạ cánh tiếp theo − giờ hết khách dự kiến.</li>
-      <li>• Chụp tài trước hạ cánh 30 phút. Xuất phát từ trung tâm trước hạ cánh 55 phút.</li>
+    <ul class="mt-2 text-[13px] text-[#4F6156] space-y-1">
+      <li>• ATR72: hạ cánh + 35 phút = hết khách.</li>
+      <li>• A321 / A20N / A21N: hạ cánh + 60 phút = hết khách.</li>
+      <li>• Khoảng trống = hạ cánh tiếp theo − hết khách dự kiến.</li>
+      <li>• Chụp tài trước hạ cánh 30 phút. Xuất phát từ trung tâm trước 55 phút.</li>
       <li>• Nhóm chắc chắn = chuỗi chuyến liên tiếp mà mọi khoảng trống đều &lt; 60 phút.</li>
     </ul>
   </div>
-
-  <!-- FOOTER COMPANY -->
-  <div class="glass mt-5 p-4 text-center">
+  <div class="card mt-4 p-4 text-center">
     <h3 class="font-black text-[16px]">CÔNG TY TNHH LAL SOLUTION</h3>
     <p class="text-[13px] mt-1">Đại diện: Giám đốc Giàng A Hùng</p>
     <p class="text-[13px]">Website: <b>m.lal.vn</b> • Hotline: <b>0912 824 468</b></p>
     <div class="flex gap-2 mt-3">
-      <a href="tel:+84912824468" class="btn flex-1 bg-[#00a651] text-white text-center">📞 Gọi 0912824468</a>
-      <a href="https://zalo.me/0912824468" target="_blank" class="btn flex-1 bg-[#0068ff] text-white text-center">💬 Zalo</a>
+      <a href="tel:+84912824468" class="btn flex-1 bg-[#00A651] text-white text-center">📞 Gọi 0912824468</a>
+      <a href="https://zalo.me/0912824468" target="_blank" class="btn flex-1 bg-[#0068FF] text-white text-center">💬 Zalo</a>
     </div>
   </div>
-  <p class="mt-4 text-center text-[11px] text-[#8aa396]">Xếp Tài Taxi Xanh • Sân bay Cần Thơ (VCA) • Tự động cập nhật giờ bay thật • m.lal.vn</p>
+  <p class="mt-4 text-center text-[11px] text-[#8AA396]">Xếp Tài Taxi Xanh • Sân bay Cần Thơ (VCA) • m.lal.vn</p>
 </div>
-
-<!-- FLOATING CONTACT -->
 <div class="fab">
-  <a href="tel:+84912824468" style="background:rgba(0,166,81,.95);color:#fff">📞 Gọi 0912824468</a>
-  <a href="https://zalo.me/0912824468" target="_blank" style="background:rgba(0,104,255,.95);color:#fff">💬 Zalo nhanh</a>
+  <a href="tel:+84912824468" style="background:#00A651;color:#fff">📞 Gọi 0912824468</a>
+  <a href="https://zalo.me/0912824468" target="_blank" style="background:#0068FF;color:#fff">💬 Zalo nhanh</a>
 </div>
-
 <script>
 let flights = [
   {code:'VN1201',origin:'Hà Nội',landing:'09:00',aircraft:'A321',landed:true,delayed:false},
@@ -165,256 +127,85 @@ let flights = [
   {code:'VJ461',origin:'Hà Nội',landing:'19:45',aircraft:'A21N',landed:false,delayed:false},
   {code:'VN1207',origin:'Hà Nội',landing:'20:05',aircraft:'A20N',landed:false,delayed:false},
 ];
-let auto = true;
-let timer = null;
-let curFilter = 'certain';
-const toMin = t => { const [h,m]=t.split(':').map(Number); return h*60+m; };
-const fmt = m => { m=((m%1440)+1440)%1440; return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'); };
-const addMin = (t,d)=>fmt(toMin(t)+d);
-const clearOffset = a => a==='ATR72'?35:60;
-const clearTime = f => addMin(f.landing, clearOffset(f.aircraft));
-const gapToNext = (sorted,i)=> i<sorted.length-1 ? toMin(sorted[i+1].landing)-toMin(clearTime(sorted[i])) : null;
-
-function buildGroups(sorted){
-  const groups=[]; let cur=[];
-  sorted.forEach((f,i)=>{
-    cur.push(f);
-    const gap=gapToNext(sorted,i);
-    if(gap===null || gap>=60){ groups.push([...cur]); cur=[]; }
-  });
-  return groups;
+let auto=true, timer=null, curFilter='certain';
+const toMin=t=>{const [h,m]=t.split(':').map(Number);return h*60+m;};
+const fmt=m=>{m=((m%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');};
+const addMin=(t,d)=>fmt(toMin(t)+d);
+const clearOffset=a=>a==='ATR72'?35:60;
+const clearTime=f=>addMin(f.landing,clearOffset(f.aircraft));
+const gapToNext=(s,i)=>i<s.length-1?toMin(s[i+1].landing)-toMin(clearTime(s[i])):null;
+function buildGroups(s){const g=[];let c=[];s.forEach((f,i)=>{c.push(f);const gap=gapToNext(s,i);if(gap===null||gap>=60){g.push([...c]);c=[];}});return g;}
+function renderOverview(sorted, certGroups){
+  const now=new Date(), nowMin=now.getHours()*60+now.getMinutes();
+  const next=sorted.find(f=>!f.landed&&toMin(f.landing)>nowMin)||sorted.find(f=>!f.landed);
+  document.getElementById('ovNext').textContent=next?next.code+' • '+next.landing:'--';
+  document.getElementById('ovNextSub').textContent=next?'Từ '+next.origin+' • Hết khách '+clearTime(next):'--';
+  document.getElementById('ovGroup').textContent=certGroups.length+' nhóm';
+  document.getElementById('ovGroupSub').textContent=certGroups.reduce((s,g)=>s+g.length,0)+' chuyến chắc chắn';
+  document.getElementById('ovTotal').textContent=sorted.length+' chuyến';
+  const firstCert=certGroups[0];
+  if(firstCert){ const first=firstCert[0]; document.getElementById('ovGo').textContent=addMin(first.landing,-55); document.getElementById('ovGoSub').textContent='Chụp tài lúc '+addMin(first.landing,-30)+' • Nhóm '+first.landing+'-'+firstCert[firstCert.length-1].landing; }
+  else { document.getElementById('ovGo').textContent='--:--'; document.getElementById('ovGoSub').textContent='Chưa có nhóm chắc chắn'; }
 }
 function renderGroups(){
   const sorted=[...flights].sort((a,b)=>toMin(a.landing)-toMin(b.landing));
-  const groups=buildGroups(sorted);
-  const certGroups=groups.filter(g=>g.length>=2);
-  document.getElementById('groupCount').textContent=certGroups.length+' nhóm • '+certGroups.reduce((s,g)=>s+g.length,0)+' chuyến';
-  if(certGroups.length===0){
-    document.getElementById('groups').innerHTML=`<div class="glass p-4 text-center text-[13px] text-[#66776e]">Hôm nay chưa có nhóm chắc chắn (cần ít nhất 2 chuyến liên tiếp, khoảng trống &lt; 60 phút).<br>Xem Timeline bên dưới để chọn chuyến lẻ.</div>`;
-    return;
-  }
+  const groups=buildGroups(sorted); const certGroups=groups.filter(g=>g.length>=2);
+  renderOverview(sorted, certGroups);
+  document.getElementById('groupCount').textContent=certGroups.length+' nhóm';
+  if(certGroups.length===0){ document.getElementById('groups').innerHTML=`<div class="card p-4 text-center text-[13px] text-[#66776E]">Hôm nay chưa có nhóm chắc chắn (cần ít nhất 2 chuyến liên tiếp, khoảng trống &lt; 60 phút).</div>`; return; }
   document.getElementById('groups').innerHTML=certGroups.map((g,idx)=>{
     const first=g[0], last=g[g.length-1];
-    const holdMin=toMin(clearTime(last))-toMin(clearTime(first));
-    const list=g.map(f=>`<div class="flex justify-between py-1.5 border-b border-white/20 last:border-0"><span class="font-bold">${f.code} • ${f.origin}</span><span>Hạ cánh <b>${f.landing}</b> • Hết khách ${clearTime(f)}</span></div>`).join('');
-    return `<div class="group-cert">
-      <div class="flex justify-between items-start gap-2"><div><p class="text-[11px] font-extrabold opacity-80">NHÓM ${idx+1} • CHẮC CHẮN XẾP ĐƯỢC TÀI</p><p class="text-[22px] font-black mt-1">${first.landing} — ${last.landing}</p><p class="text-[13px] opacity-90">${g.length} chuyến • Giữ bảng liên tục • Hết khách cuối ${clearTime(last)}</p></div><span class="bg-white text-[#006b33] px-3 py-1.5 rounded-full text-[11px] font-black flex-none">GIỮ BẢNG</span></div>
-      <div class="mt-3 bg-white/15 rounded-2xl p-3 grid grid-cols-2 gap-2 text-center">
-        <div><p class="text-[11px] opacity-80">📸 CHỤP TÀI ĐẦU TIÊN</p><p class="font-black text-[18px]">${addMin(first.landing,-30)}</p></div>
-        <div><p class="text-[11px] opacity-80">🚕 XUẤT PHÁT TỪ TRUNG TÂM</p><p class="font-black text-[18px]">${addMin(first.landing,-55)}</p></div>
-      </div>
-      <div class="mt-3 bg-black/15 rounded-2xl p-3 text-[13px]">${list}</div>
-      <p class="mt-2 text-[12px] opacity-90">👉 Lên sân bay chụp tài lúc ${addMin(first.landing,-30)}, xong ở lại chờ, không cần chụp lại giữa các chuyến trong nhóm.</p>
-    </div>`;
+    const items=g.map(f=>`<div class="relative"><span class="dot"></span><div class="flex justify-between"><span><b>${f.code}</b> • ${f.origin} <span class="chip bg-[#EAF2EC] text-[#006B33]">${f.aircraft}</span></span><span class="text-right">Hạ cánh <b>${f.landing}</b><br><span class="text-[12px] opacity-70">Hết khách ${clearTime(f)}</span></span></div></div>`).join('<div class="h-2"></div>');
+    return `<div class="group-xanh"><div class="flex justify-between items-start"><div><p class="text-[11px] font-extrabold opacity-80">NHÓM ${idx+1} • CHẮC CHẮN XẾP ĐƯỢC TÀI</p><p class="text-[24px] font-black mt-1">${first.landing} — ${last.landing}</p><p class="text-[13px] opacity-90">${g.length} chuyến • Giữ bảng liên tục • Hết khách cuối ${clearTime(last)}</p></div><span class="bg-white text-[#006B33] px-3 py-1.5 rounded-full text-[11px] font-black flex-none">GIỮ BẢNG</span></div><div class="mt-3 bg-white/15 rounded-2xl p-3 grid grid-cols-2 gap-2 text-center"><div><p class="text-[11px] opacity-80">📸 CHỤP TÀI</p><p class="font-black text-[18px]">${addMin(first.landing,-30)}</p></div><div><p class="text-[11px] opacity-80">🚕 XUẤT PHÁT</p><p class="font-black text-[18px]">${addMin(first.landing,-55)}</p></div></div><div class="mt-3 bg-black/10 rounded-2xl p-3"><div class="timeline space-y-2">${items}</div></div><p class="mt-2 text-[12px] opacity-90">👉 Lên sân bay chụp tài lúc ${addMin(first.landing,-30)}, ở lại chờ, không cần chụp lại giữa các chuyến trong nhóm.</p></div>`;
   }).join('');
 }
 function render(){
   renderGroups();
   const sorted=[...flights].sort((a,b)=>toMin(a.landing)-toMin(b.landing));
-  const now = new Date(); const nowMin = now.getHours()*60+now.getMinutes();
-  const next = sorted.find(f=>!f.landed && toMin(f.landing)>nowMin) || sorted.find(f=>!f.landed);
-  if(next){
-    document.getElementById('nextFlight').textContent = next.code+' • Từ '+next.origin+' • Hạ cánh '+next.landing;
-    document.getElementById('nextDetail').textContent = (next.delayed?'ĐANG TRỄ • ':'')+'Hết khách dự kiến '+clearTime(next);
-    document.getElementById('nextPhoto').textContent = addMin(next.landing,-30);
-  }
-  const groups=buildGroups(sorted);
-  const certCodes=new Set(groups.filter(g=>g.length>=2).flat().map(f=>f.code));
+  const groups=buildGroups(sorted); const certCodes=new Set(groups.filter(g=>g.length>=2).flat().map(f=>f.code));
   let filtered=sorted;
   if(curFilter==='certain') filtered=sorted.filter(f=>certCodes.has(f.code));
   if(curFilter==='risky') filtered=sorted.filter(f=>!certCodes.has(f.code));
-  if(filtered.length===0){
-    document.getElementById('list').innerHTML=`<div class="glass p-4 text-center text-[13px] text-[#66776e]">Không có chuyến nào trong mục này. Bấm "Tất cả" để xem hết.</div>`;
-    return;
-  }
-  document.getElementById('list').innerHTML = filtered.map(f=>{
+  if(filtered.length===0){ document.getElementById('list').innerHTML=`<div class="card p-4 text-center text-[13px] text-[#66776E]">Không có chuyến nào trong mục này. Bấm "Tất cả" để xem hết.</div>`; return; }
+  document.getElementById('list').innerHTML=filtered.map(f=>{
     const idx=sorted.indexOf(f); const gap=gapToNext(sorted,idx);
-    let badge='CHUYẾN CUỐI', cls='bg-[#e5f7ec] text-[#0a6b33]';
-    if(gap!==null){ if(gap<60){badge='GIỮ BẢNG';cls='bg-[#0a9e4d] text-white';} else if(gap<=80){badge='HÊN XUI';cls='bg-[#ffc300] text-[#3b2a00]';} else {badge='CHỤP LẠI';cls='bg-[#e5383b] text-white';} }
-    const past = f.landed || toMin(f.landing)<nowMin;
-    const inCert=certCodes.has(f.code);
-    return `<div class="glass p-4 ${past?'opacity-60':''}">
-      <div class="flex justify-between gap-2">
-        <div><div class="flex gap-1 flex-wrap items-center"><b class="text-[17px]">${f.code}</b><span class="chip bg-[#e5f7ec] text-[#006b33]">${f.aircraft}</span>${inCert?'<span class="chip bg-[#00a651] text-white">TRONG NHÓM CHẮC CHẮN</span>':''}${f.delayed?'<span class="chip bg-[#fff3bf] text-[#3b2a00]">ĐANG TRỄ</span>':''}${f.landed?'<span class="chip bg-[#eef4ef] text-[#333]">ĐÃ HẠ CÁNH</span>':''}</div><p class="text-[13px] text-[#66776e]">Từ ${f.origin}</p></div>
-        <span class="h-fit px-2.5 py-1.5 rounded-full text-[11px] font-black ${cls}">${badge}</span>
-      </div>
-      <div class="grid grid-cols-3 gap-2 text-center mt-3">
-        <div class="bg-white/70 rounded-2xl p-2"><p class="text-[10px] font-bold text-[#66776e]">HẠ CÁNH</p><p class="font-black">${f.landing}</p></div>
-        <div class="bg-[#fff8d6] rounded-2xl p-2"><p class="text-[10px] font-bold text-[#66776e]">📸 CHỤP TÀI</p><p class="font-black">${addMin(f.landing,-30)}</p></div>
-        <div class="bg-[#eef6ff] rounded-2xl p-2"><p class="text-[10px] font-bold text-[#66776e]">🚕 XUẤT PHÁT</p><p class="font-black">${addMin(f.landing,-55)}</p></div>
-      </div>
-      <p class="mt-2 text-[12px] text-[#4f6156]">Hết khách dự kiến: <b>${clearTime(f)}</b> • Khoảng trống: <b>${gap===null?'—':gap+' phút'}</b></p>
-      <div class="flex gap-2 mt-2">
-        <button onclick="toggleLanded('${f.code}')" class="flex-1 bg-white/80 rounded-2xl py-2.5 text-[12px] font-bold">${f.landed?'Đã hạ cánh ✓':'Đã hạ cánh'}</button>
-        <button onclick="toggleDelayed('${f.code}')" class="flex-1 bg-white/80 rounded-2xl py-2.5 text-[12px] font-bold">${f.delayed?'Đang trễ !':'Đánh dấu trễ'}</button>
-      </div>
-    </div>`;
+    let badge='CHUYẾN CUỐI', cls='bg-[#EAF2EC] text-[#006B33]';
+    if(gap!==null){ if(gap<60){badge='GIỮ BẢNG';cls='bg-[#00A651] text-white';} else if(gap<=80){badge='HÊN XUI';cls='bg-[#FFC300] text-[#3B2A00]';} else {badge='CHỤP LẠI';cls='bg-[#E5383B] text-white';} }
+    const past=f.landed||toMin(f.landing)<(new Date().getHours()*60+new Date().getMinutes()); const inCert=certCodes.has(f.code);
+    return `<div class="card p-3 flex items-center gap-3 ${past?'opacity-60':''}"><div class="text-center w-[58px] flex-none"><p class="font-black text-[18px] leading-none">${f.landing}</p><p class="text-[10px] text-[#66776E] mt-1">HẠ CÁNH</p></div><div class="flex-1 min-w-0"><div class="flex gap-1 flex-wrap items-center"><b>${f.code}</b><span class="chip bg-[#EAF2EC] text-[#006B33]">${f.aircraft}</span>${inCert?'<span class="chip bg-[#00A651] text-white">TRONG NHÓM CHẮC CHẮN</span>':''}${f.delayed?'<span class="chip bg-[#FFF3BF]">ĐANG TRỄ</span>':''}${f.landed?'<span class="chip bg-[#EFF6F1]">ĐÃ HẠ CÁNH</span>':''}</div><p class="text-[12px] text-[#66776E]">Từ ${f.origin} • Hết khách ${clearTime(f)} • Khoảng trống ${gap===null?'—':gap+' phút'} • 📸 ${addMin(f.landing,-30)} • 🚕 ${addMin(f.landing,-55)}</p><div class="flex gap-2 mt-1.5"><button onclick="toggleLanded('${f.code}')" class="text-[11px] font-bold bg-[#EFF6F1] px-2.5 py-1.5 rounded-full">${f.landed?'Đã hạ cánh ✓':'Đã hạ cánh'}</button><button onclick="toggleDelayed('${f.code}')" class="text-[11px] font-bold bg-[#EFF6F1] px-2.5 py-1.5 rounded-full">${f.delayed?'Đang trễ !':'Đánh dấu trễ'}</button></div></div><span class="px-2.5 py-1.5 rounded-full text-[11px] font-black flex-none ${cls}">${badge}</span></div>`;
   }).join('');
 }
-function toggleLanded(code){ const f=flights.find(x=>x.code===code); if(f){f.landed=!f.landed; save(); render();} }
-function toggleDelayed(code){ const f=flights.find(x=>x.code===code); if(f){f.delayed=!f.delayed; save(); render();} }
-function save(){ try{localStorage.setItem('xep-tai-v1', JSON.stringify(flights));}catch(e){} }
-function load(){ try{ const r=localStorage.getItem('xep-tai-v1'); if(r){ const arr=JSON.parse(r); if(Array.isArray(arr)&&arr.length) flights=arr; } }catch(e){} }
-function parseRowsFromHtml(html){
-  const doc=new DOMParser().parseFromString(html,'text/html');
-  const seen=new Map();
-  doc.querySelectorAll('tr').forEach(row=>{
-    const cells=[...row.querySelectorAll('th,td')].map(c=>(c.textContent||'').replace(/\s+/g,' ').trim()).filter(Boolean);
-    if(cells.length<2) return;
-    const joined=cells.join(' | ');
-    const m=joined.match(/\b(VN|VJ|QH|BL)\s?(\d{2,4})\b/i); if(!m) return;
-    const code=m[1].toUpperCase()+m[2];
-    let landing='';
-    for(const c of cells){ const mm=c.match(/(\d{1,2}):(\d{2})/); if(mm){landing=mm[1].padStart(2,'0')+':'+mm[2]; break;} }
-    if(!landing) return;
-    const low=joined.toLowerCase();
-    const landed=low.includes('landed')||low.includes('arrived');
-    const delayed=low.includes('delay')||low.includes('late');
-    let origin='Cần Thơ';
-    for(const c of cells){ if(/^\d{1,2}:\d{2}/.test(c)) continue; if(['landed','arrived','delayed','scheduled','en-route','flight','from'].some(w=>c.toLowerCase().includes(w))) continue; if(c.length>=2&&c.length<=40){origin=c; break;} }
-    if(!seen.has(code)) seen.set(code,{code,origin,landing,landed,delayed});
-  });
-  return [...seen.values()];
-}
-function parseRowsFromText(text){
-  const lines=text.split(/\n/);
-  const seen=new Map();
-  lines.forEach(line=>{
-    const m=line.match(/\b(VN|VJ|QH|BL)\s?(\d{2,4})\b/i); if(!m) return;
-    const code=m[1].toUpperCase()+m[2];
-    const tm=line.match(/(\d{1,2}):(\d{2})/); if(!tm) return;
-    const landing=tm[1].padStart(2,'0')+':'+tm[2];
-    const low=line.toLowerCase();
-    const landed=low.includes('landed')||low.includes('arrived')||low.includes('đã hạ');
-    const delayed=low.includes('delay')||low.includes('late')||low.includes('trễ');
-    seen.set(code,{code,origin:'Cần Thơ',landing,landed,delayed});
-  });
-  return [...seen.values()];
-}
-function mergeLive(live){
-  const map=new Map(flights.map(f=>[f.code,f]));
-  live.forEach(l=>{
-    const old=map.get(l.code);
-    if(old) map.set(l.code,{...old,origin:l.origin||old.origin,landing:l.landing,landed:l.landed,delayed:l.delayed});
-    else map.set(l.code,{code:l.code,origin:l.origin,landing:l.landing,aircraft:/Côn Đảo|Phú Quốc|Đà Lạt/i.test(l.origin)?'ATR72':'A321',landed:l.landed,delayed:l.delayed});
-  });
-  flights=[...map.values()].sort((a,b)=>toMin(a.landing)-toMin(b.landing));
-  save(); render();
-}
-async function fetchViaProxy(proxyFn, url){
-  const full = proxyFn(url);
-  const controller = new AbortController();
-  const t = setTimeout(()=>controller.abort(), 15000);
-  try{
-    const res = await fetch(full, {signal: controller.signal});
-    if(!res.ok) throw new Error('HTTP '+res.status);
-    return await res.text();
-  } finally { clearTimeout(t); }
-}
+function toggleLanded(c){const f=flights.find(x=>x.code===c);if(f){f.landed=!f.landed;save();render();}}
+function toggleDelayed(c){const f=flights.find(x=>x.code===c);if(f){f.delayed=!f.delayed;save();render();}}
+function save(){try{localStorage.setItem('xep-tai-v1',JSON.stringify(flights));}catch(e){}}
+function load(){try{const r=localStorage.getItem('xep-tai-v1');if(r){const a=JSON.parse(r);if(Array.isArray(a)&&a.length)flights=a;}}catch(e){}}
+function parseRowsFromHtml(html){const doc=new DOMParser().parseFromString(html,'text/html');const seen=new Map();doc.querySelectorAll('tr').forEach(row=>{const cells=[...row.querySelectorAll('th,td')].map(c=>(c.textContent||'').replace(/\s+/g,' ').trim()).filter(Boolean);if(cells.length<2)return;const joined=cells.join(' | ');const m=joined.match(/\b(VN|VJ|QH|BL)\s?(\d{2,4})\b/i);if(!m)return;const code=m[1].toUpperCase()+m[2];let landing='';for(const c of cells){const mm=c.match(/(\d{1,2}):(\d{2})/);if(mm){landing=mm[1].padStart(2,'0')+':'+mm[2];break;}}if(!landing)return;const low=joined.toLowerCase();const landed=low.includes('landed')||low.includes('arrived');const delayed=low.includes('delay')||low.includes('late');let origin='Cần Thơ';for(const c of cells){if(/^\d{1,2}:\d{2}/.test(c))continue;if(['landed','arrived','delayed','scheduled','en-route','flight','from'].some(w=>c.toLowerCase().includes(w)))continue;if(c.length>=2&&c.length<=40){origin=c;break;}}if(!seen.has(code))seen.set(code,{code,origin,landing,landed,delayed});});return [...seen.values()];}
+function parseRowsFromText(text){const lines=text.split(/\n/);const seen=new Map();lines.forEach(line=>{const m=line.match(/\b(VN|VJ|QH|BL)\s?(\d{2,4})\b/i);if(!m)return;const code=m[1].toUpperCase()+m[2];const tm=line.match(/(\d{1,2}):(\d{2})/);if(!tm)return;const landing=tm[1].padStart(2,'0')+':'+tm[2];const low=line.toLowerCase();const landed=low.includes('landed')||low.includes('arrived')||low.includes('đã hạ');const delayed=low.includes('delay')||low.includes('late')||low.includes('trễ');seen.set(code,{code,origin:'Cần Thơ',landing,landed,delayed});});return [...seen.values()];}
+function mergeLive(live){const map=new Map(flights.map(f=>[f.code,f]));live.forEach(l=>{const old=map.get(l.code);if(old)map.set(l.code,{...old,origin:l.origin||old.origin,landing:l.landing,landed:l.landed,delayed:l.delayed});else map.set(l.code,{code:l.code,origin:l.origin,landing:l.landing,aircraft:/Côn Đảo|Phú Quốc|Đà Lạt/i.test(l.origin)?'ATR72':'A321',landed:l.landed,delayed:l.delayed});});flights=[...map.values()].sort((a,b)=>toMin(a.landing)-toMin(b.landing));save();render();}
+async function fetchViaProxy(fn,url){const full=fn(url);const c=new AbortController();const t=setTimeout(()=>c.abort(),15000);try{const r=await fetch(full,{signal:c.signal});if(!r.ok)throw new Error('HTTP '+r.status);return await r.text();}finally{clearTimeout(t);}}
 async function fetchLive(){
-  const st=document.getElementById('fetchStatus');
-  const dbgSource=document.getElementById('dbgSource');
-  const dbgCount=document.getElementById('dbgCount');
-  const dbgError=document.getElementById('dbgError');
-  st.textContent='Đang lấy giờ thật...'; st.style.color='#0a6b33';
-
-  // CÁCH 1 — ƯU TIÊN: đọc flights.json do GitHub Actions tự cập nhật (cùng domain, không bị chặn CORS)
+  const st=document.getElementById('fetchStatus'), ds=document.getElementById('dbgSource'), dc=document.getElementById('dbgCount'), de=document.getElementById('dbgError');
+  st.textContent='Đang lấy giờ thật...'; st.style.color='#006B33';
   try{
-    const res = await fetch('./flights.json?t='+Date.now());
-    if(res.ok){
-      const data = await res.json();
-      const rows = Array.isArray(data) ? data : (data.flights || []);
-      const updatedAt = data.updatedAt || data.updated_at || '';
-      if(rows.length>0){
-        mergeLive(rows.map(r=>({code:r.code, origin:r.origin||'Cần Thơ', landing:r.landing, aircraft:r.aircraft||'A321', landed:!!r.landed, delayed:!!r.delayed})));
-        const label = updatedAt ? 'GitHub Actions • '+new Date(updatedAt).toLocaleString('vi-VN') : 'GitHub Actions • flights.json';
-        document.getElementById('lastUpdate').textContent='Cập nhật lần cuối: '+label;
-        st.textContent='✓ Đã lấy giờ thật từ GitHub Actions - '+rows.length+' chuyến (không bị chặn)'; st.style.color='#0a6b33';
-        dbgSource.textContent='GitHub Actions • flights.json';
-        dbgCount.textContent=rows.length;
-        dbgError.textContent='Không có';
-        return;
-      }
-    }
-  }catch(e){ console.log('flights.json chưa có:', e.message); }
-
-  // CÁCH 2 — Fallback: proxy từ trình duyệt (khi chưa bật Actions)
-  const proxies=[
-    (u)=>'https://api.allorigins.win/raw?url='+encodeURIComponent(u),
-    (u)=>'https://corsproxy.io/?url='+encodeURIComponent(u),
-    (u)=>'https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(u),
-  ];
-  const sources=[
-    {name:'Airportia', url:'https://www.airportia.com/vietnam/tra-noc-airport/arrivals/'},
-    {name:'FlightAware', url:'https://www.flightaware.com/live/airport/VVCT'},
-  ];
+    const res=await fetch('./flights.json?t='+Date.now());
+    if(res.ok){const data=await res.json();const rows=Array.isArray(data)?data:(data.flights||[]);const updatedAt=data.updatedAt||'';if(rows.length>0){mergeLive(rows.map(r=>({code:r.code,origin:r.origin||'Cần Thơ',landing:r.landing,aircraft:r.aircraft||'A321',landed:!!r.landed,delayed:!!r.delayed})));document.getElementById('lastUpdate').textContent='Cập nhật lần cuối: '+(updatedAt?new Date(updatedAt).toLocaleString('vi-VN'):'GitHub Actions');st.textContent='✓ Đã lấy giờ thật từ GitHub Actions - '+rows.length+' chuyến (không bị chặn)';st.style.color='#006B33';ds.textContent='GitHub Actions • flights.json';dc.textContent=rows.length;de.textContent='Không có';return;}}
+  }catch(e){console.log(e.message);}
+  const proxies=[(u)=>'https://api.allorigins.win/raw?url='+encodeURIComponent(u),(u)=>'https://corsproxy.io/?url='+encodeURIComponent(u),(u)=>'https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(u)];
+  const sources=[{name:'Airportia',url:'https://www.airportia.com/vietnam/tra-noc-airport/arrivals/'},{name:'FlightAware',url:'https://www.flightaware.com/live/airport/VVCT'}];
   let lastErr='Không có';
-  for(const src of sources){
-    for(let pi=0; pi<proxies.length; pi++){
-      try{
-        const html = await fetchViaProxy(proxies[pi], src.url);
-        const rows = parseRowsFromHtml(html);
-        if(rows.length>0){
-          mergeLive(rows);
-          const now=new Date();
-          document.getElementById('lastUpdate').textContent='Cập nhật lần cuối: '+now.toLocaleTimeString('vi-VN')+' (proxy)';
-          st.textContent='✓ Đã lấy được giờ thật từ '+src.name+' - tìm thấy '+rows.length+' chuyến (fallback proxy)'; st.style.color='#0a6b33';
-          dbgSource.textContent=src.name+' (proxy '+(pi+1)+') • Fallback - hãy bật GitHub Actions';
-          dbgCount.textContent=rows.length;
-          dbgError.textContent='Không có';
-          return;
-        } else { lastErr = src.name+' proxy '+(pi+1)+' không parse được'; }
-      }catch(e){ lastErr = src.name+' proxy '+(pi+1)+': '+(e.message||e); }
-    }
-  }
-  st.textContent='✗ Chưa lấy được giờ thật: '+lastErr+'. Đang hiển thị giờ đã lưu. Bật GitHub Actions để tự lấy không bị chặn.'; st.style.color='#c81e1e';
-  dbgSource.textContent='Chưa lấy được';
-  dbgError.textContent=lastErr;
-  document.getElementById('lastUpdate').textContent='Cập nhật lần cuối: thử lúc '+new Date().toLocaleTimeString('vi-VN')+' (lỗi)';
+  for(const src of sources){for(let pi=0;pi<proxies.length;pi++){try{const html=await fetchViaProxy(proxies[pi],src.url);const rows=parseRowsFromHtml(html);if(rows.length>0){mergeLive(rows);document.getElementById('lastUpdate').textContent='Cập nhật lần cuối: '+new Date().toLocaleTimeString('vi-VN')+' (proxy)';st.textContent='✓ Đã lấy từ '+src.name+' - '+rows.length+' chuyến (fallback)';st.style.color='#006B33';ds.textContent=src.name+' (proxy '+(pi+1)+')';dc.textContent=rows.length;de.textContent='Không có';return;}else lastErr=src.name+' proxy '+(pi+1)+' không parse được';}catch(e){lastErr=src.name+' proxy '+(pi+1)+': '+(e.message||e);}}}
+  st.textContent='✗ Chưa lấy được: '+lastErr+'. Đang hiển thị giờ đã lưu.';st.style.color='#C81E1E';ds.textContent='Chưa lấy được';de.textContent=lastErr;document.getElementById('lastUpdate').textContent='Thử lúc '+new Date().toLocaleTimeString('vi-VN')+' (lỗi)';
 }
-function startAuto(){
-  if(timer) clearInterval(timer);
-  if(auto) timer=setInterval(fetchLive, 5*60*1000);
-}
-document.getElementById('toggle').onclick=()=>{
-  auto=!auto;
-  document.getElementById('toggle').classList.toggle('off',!auto);
-  document.getElementById('autoLabel').textContent=auto?'BẬT • Mỗi 5 phút':'TẮT • Bấm Cập nhật ngay để lấy giờ';
-  startAuto();
-};
+function startAuto(){if(timer)clearInterval(timer);if(auto)timer=setInterval(fetchLive,5*60*1000);}
+document.getElementById('toggle').onclick=()=>{auto=!auto;document.getElementById('toggle').classList.toggle('off',!auto);document.getElementById('autoLabel').textContent=auto?'BẬT • Mỗi 5 phút':'TẮT • Bấm Cập nhật ngay';startAuto();};
 document.getElementById('refreshBtn').onclick=fetchLive;
-document.querySelectorAll('.seg button').forEach(b=>{
-  b.onclick=()=>{
-    document.querySelectorAll('.seg button').forEach(x=>x.classList.remove('active'));
-    b.classList.add('active');
-    curFilter=b.dataset.filter; render();
-  };
-});
-document.getElementById('pasteBtn').onclick=()=>{
-  const txt=document.getElementById('pasteBox').value||'';
-  const rows=parseRowsFromText(txt);
-  const out=document.getElementById('pasteOut');
-  if(rows.length===0){ out.textContent='Chưa đọc được chuyến nào, kiểm tra lại nội dung dán.'; out.style.color='#c81e1e'; return; }
-  mergeLive(rows);
-  out.textContent='✓ Đã cập nhật '+rows.length+' chuyến từ nội dung dán.'; out.style.color='#0a6b33';
-  document.getElementById('lastUpdate').textContent='Cập nhật lần cuối: '+new Date().toLocaleTimeString('vi-VN')+' (dán tay)';
-  document.getElementById('dbgSource').textContent='Dán tay';
-  document.getElementById('dbgCount').textContent=rows.length;
-};
-document.getElementById('calcBtn').onclick=()=>{
-  const clear=document.getElementById('calcClear').value;
-  const nxt=document.getElementById('calcNext').value;
-  if(!clear||!nxt) return;
-  const gap=toMin(nxt)-toMin(clear);
-  const out=document.getElementById('calcOut');
-  if(gap<60){ out.textContent=`Khoảng trống ${gap} phút → GIỮ BẢNG, ở lại chờ.`; out.style.color='#0a6b33'; }
-  else if(gap<=80){ out.textContent=`Khoảng trống ${gap} phút → HÊN XUI, xem delay / hành lý.`; out.style.color='#8a6d00'; }
-  else { out.textContent=`Khoảng trống ${gap} phút → CHỤP LẠI, chỉ giữ 2 tài trên bãi.`; out.style.color='#c81e1e'; }
-};
-function tick(){ const t=new Date().toLocaleTimeString('vi-VN'); document.getElementById('clock').textContent=t; document.getElementById('clockIsland').textContent=t; }
-setInterval(tick,1000); tick();
+document.querySelectorAll('.seg button').forEach(b=>{b.onclick=()=>{document.querySelectorAll('.seg button').forEach(x=>x.classList.remove('active'));b.classList.add('active');curFilter=b.dataset.filter;render();};});
+document.getElementById('pasteBtn').onclick=()=>{const txt=document.getElementById('pasteBox').value||'';const rows=parseRowsFromText(txt);const out=document.getElementById('pasteOut');if(rows.length===0){out.textContent='Chưa đọc được chuyến nào.';out.style.color='#C81E1E';return;}mergeLive(rows);out.textContent='✓ Đã cập nhật '+rows.length+' chuyến.';out.style.color='#006B33';document.getElementById('lastUpdate').textContent='Cập nhật: '+new Date().toLocaleTimeString('vi-VN')+' (dán tay)';document.getElementById('dbgSource').textContent='Dán tay';document.getElementById('dbgCount').textContent=rows.length;};
+document.getElementById('calcBtn').onclick=()=>{const clear=document.getElementById('calcClear').value,nxt=document.getElementById('calcNext').value;if(!clear||!nxt)return;const gap=toMin(nxt)-toMin(clear);const out=document.getElementById('calcOut');if(gap<60){out.textContent=`Khoảng trống ${gap} phút → GIỮ BẢNG, ở lại chờ.`;out.style.color='#006B33';}else if(gap<=80){out.textContent=`Khoảng trống ${gap} phút → HÊN XUI.`;out.style.color='#8A6D00';}else{out.textContent=`Khoảng trống ${gap} phút → CHỤP LẠI, chỉ giữ 2 tài.`;out.style.color='#C81E1E';}};
+function tick(){const t=new Date().toLocaleTimeString('vi-VN');document.getElementById('clock').textContent=t;}
+setInterval(tick,1000);tick();
 document.getElementById('todayDate').textContent=new Intl.DateTimeFormat('vi-VN',{day:'2-digit',month:'2-digit',year:'numeric',timeZone:'Asia/Ho_Chi_Minh'}).format(new Date());
-load(); render(); startAuto(); fetchLive();
+load();render();startAuto();fetchLive();
 </script>
 </body>
 </html>

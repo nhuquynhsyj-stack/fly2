@@ -1,0 +1,87 @@
+{
+  "updatedAt": "2026-12-10T04:00:00.000Z",
+  "source": "GitHub Actions",
+  "airport": "VCA",
+  "flights": [
+    {
+      "code": "VN1201",
+      "origin": "Hà Nội",
+      "landing": "09:00",
+      "aircraft": "A321",
+      "landed": true,
+      "delayed": false
+    },
+    {
+      "code": "VN8021",
+      "origin": "Đà Lạt",
+      "landing": "11:10",
+      "aircraft": "ATR72",
+      "landed": false,
+      "delayed": false
+    },
+    {
+      "code": "VJ703",
+      "origin": "Đà Nẵng",
+      "landing": "11:25",
+      "aircraft": "A321",
+      "landed": false,
+      "delayed": true
+    },
+    {
+      "code": "VN1203",
+      "origin": "Hà Nội",
+      "landing": "14:15",
+      "aircraft": "A321",
+      "landed": false,
+      "delayed": false
+    },
+    {
+      "code": "VN8071",
+      "origin": "Côn Đảo",
+      "landing": "15:40",
+      "aircraft": "ATR72",
+      "landed": false,
+      "delayed": false
+    },
+    {
+      "code": "VJ465",
+      "origin": "Hà Nội",
+      "landing": "17:20",
+      "aircraft": "A321",
+      "landed": false,
+      "delayed": false
+    },
+    {
+      "code": "VJ489",
+      "origin": "Hải Phòng",
+      "landing": "18:05",
+      "aircraft": "A321",
+      "landed": false,
+      "delayed": false
+    },
+    {
+      "code": "VN8074",
+      "origin": "Phú Quốc",
+      "landing": "18:30",
+      "aircraft": "ATR72",
+      "landed": false,
+      "delayed": false
+    },
+    {
+      "code": "VJ461",
+      "origin": "Hà Nội",
+      "landing": "19:45",
+      "aircraft": "A21N",
+      "landed": false,
+      "delayed": false
+    },
+    {
+      "code": "VN1207",
+      "origin": "Hà Nội",
+      "landing": "20:05",
+      "aircraft": "A20N",
+      "landed": false,
+      "delayed": false
+    }
+  ]
+}
