@@ -4,33 +4,49 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Xếp Tài Taxi Xanh — Sân Bay Cần Thơ</title>
-<meta name="description" content="Xếp Tài Taxi Xanh - Sân bay Cần Thơ. Tự động cập nhật giờ hạ cánh thật. Phát hành bởi CÔNG TY TNHH LAL SOLUTION - m.lal.vn">
+<meta name="description" content="Xếp Tài Taxi Xanh - Sân bay Cần Thơ. Gộp nhóm chuyến bay chắc chắn xếp được tài. Phát hành bởi CÔNG TY TNHH LAL SOLUTION - m.lal.vn">
 <meta name="theme-color" content="#00a651">
 <script src="https://cdn.tailwindcss.com"></script>
 <style>
-  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#eef4ef}
-  .card{background:#fff;border:1px solid #dfe9e1;border-radius:22px}
-  .btn{border-radius:14px;padding:10px 14px;font-weight:800}
-  .toggle{width:52px;height:30px;border-radius:999px;background:#00a651;position:relative;cursor:pointer;flex:none}
+  *{-webkit-tap-highlight-color:transparent}
+  body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",system-ui,Segoe UI,Roboto,Arial,sans-serif;background:linear-gradient(180deg,#d8f3e3 0%,#eef7f0 35%,#dbeafe 100%);min-height:100vh}
+  .glass{background:rgba(255,255,255,.68);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);border:1px solid rgba(255,255,255,.85);box-shadow:0 12px 32px rgba(0,80,40,.10), inset 0 1px 0 rgba(255,255,255,.9);border-radius:28px}
+  .glass-green{background:linear-gradient(135deg,rgba(0,166,81,.95),rgba(0,110,55,.95));backdrop-filter:blur(22px) saturate(180%);border:1px solid rgba(255,255,255,.35);box-shadow:0 16px 40px rgba(0,120,60,.28);border-radius:32px}
+  .glass-dark{background:rgba(8,30,20,.92);backdrop-filter:blur(20px);border-radius:999px}
+  .pill{border-radius:999px}
+  .btn{border-radius:18px;padding:12px 14px;font-weight:800;transition:.15s}
+  .btn:active{transform:scale(.97)}
+  .seg{display:flex;background:rgba(255,255,255,.65);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.9);border-radius:999px;padding:4px;gap:4px}
+  .seg button{flex:1;padding:9px 6px;border-radius:999px;font-weight:800;font-size:13px;color:#4f6156}
+  .seg button.active{background:#fff;color:#083d24;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+  .island{width:148px;height:32px;background:#000;border-radius:999px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:700;letter-spacing:.02em}
+  .toggle{width:54px;height:32px;border-radius:999px;background:#00a651;position:relative;cursor:pointer;flex:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
   .toggle.off{background:#cbd5cf}
-  .toggle::after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;background:#fff;border-radius:50%;transition:.2s}
+  .toggle::after{content:'';position:absolute;top:3px;left:3px;width:26px;height:26px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 2px 8px rgba(0,0,0,.25)}
   .toggle.off::after{left:25px}
-  .fab{position:fixed;right:12px;z-index:50;display:flex;flex-direction:column;gap:8px}
-  .fab a{display:flex;align-items:center;gap:8px;padding:12px 14px;border-radius:999px;font-weight:900;font-size:14px;box-shadow:0 6px 18px rgba(0,0,0,.22);text-decoration:none}
+  .fab{position:fixed;right:12px;bottom:16px;z-index:50;display:flex;flex-direction:column;gap:8px}
+  .fab a{display:flex;align-items:center;gap:8px;padding:13px 15px;border-radius:999px;font-weight:900;font-size:14px;box-shadow:0 10px 24px rgba(0,0,0,.22);text-decoration:none;backdrop-filter:blur(16px)}
+  .group-cert{background:linear-gradient(135deg,rgba(0,166,81,.95),rgba(0,90,45,.95));color:#fff;border-radius:28px;padding:16px;box-shadow:0 16px 36px rgba(0,120,60,.30)}
+  .group-warn{background:linear-gradient(135deg,#ffe066,#ffc300);color:#3b2a00;border-radius:28px;padding:16px;box-shadow:0 12px 28px rgba(200,150,0,.25)}
+  .group-red{background:linear-gradient(135deg,#ff5a5a,#e5383b);color:#fff;border-radius:28px;padding:16px;box-shadow:0 12px 28px rgba(200,30,30,.25)}
+  .chip{font-size:11px;font-weight:800;padding:4px 8px;border-radius:999px}
 </style>
 </head>
 <body>
-<div class="max-w-[520px] mx-auto px-3 pb-28">
-  <!-- HEADER -->
-  <div class="mt-3 rounded-[24px] bg-[#00a651] text-white p-5 shadow">
+<div class="max-w-[540px] mx-auto px-3 pb-32">
+  <!-- DYNAMIC ISLAND -->
+  <div class="flex justify-center pt-2"><div class="island"><span id="clockIsland">--:--:--</span> &nbsp;•&nbsp; <span class="text-[#7CFC9A]">● LIVE</span></div></div>
+
+  <!-- HEADER GLASS GREEN -->
+  <div class="glass-green mt-3 text-white p-5">
     <div class="flex items-center justify-between">
-      <span class="bg-white/20 px-2 py-1 rounded-full text-[11px] font-extrabold">● VCA • CẦN THƠ</span>
+      <span class="bg-white/20 px-3 py-1 rounded-full text-[11px] font-extrabold">● VCA • CẦN THƠ</span>
       <span id="clock" class="font-black text-[18px]">--:--:--</span>
     </div>
-    <h1 class="mt-3 text-[28px] leading-[1.05] font-black">Xếp Tài Taxi Xanh</h1>
+    <h1 class="mt-3 text-[32px] leading-[1.02] font-black tracking-tight">Xếp Tài<br>Taxi Xanh</h1>
     <p class="mt-1 text-[13px] font-bold text-[#d6f2e2]">Sân Bay Cần Thơ (VCA) • Tự động cập nhật giờ bay thật</p>
     <p class="mt-1 text-[12px] text-white/90">m.lal.vn • Phát hành bởi CÔNG TY TNHH LAL SOLUTION</p>
-    <div class="mt-4 bg-white/15 rounded-2xl p-3 flex items-center justify-between gap-2">
+    <div class="mt-4 bg-white/15 backdrop-blur rounded-[22px] p-3 flex items-center justify-between gap-2">
       <div>
         <p class="text-[12px] opacity-90">Tự động cập nhật</p>
         <p id="autoLabel" class="font-extrabold text-[14px]">BẬT • Mỗi 5 phút</p>
@@ -43,7 +59,7 @@
   </div>
 
   <!-- KIỂM TRA DỮ LIỆU THẬT -->
-  <div class="card mt-4 p-4">
+  <div class="glass mt-4 p-4">
     <h2 class="font-extrabold text-[15px]">🔍 Kiểm tra dữ liệu thật</h2>
     <p class="text-[13px] text-[#4f6156] mt-1">Nguồn đang dùng: <b id="dbgSource">Chưa lấy</b></p>
     <p class="text-[13px] text-[#4f6156]">Số chuyến tìm được: <b id="dbgCount">0</b></p>
@@ -51,27 +67,41 @@
     <p class="text-[12px] text-[#66776e] mt-1">Nếu hiện ✓ là đã lấy được giờ thật. Nếu hiện ✗ thì dùng ô Dán giờ bay bên dưới.</p>
   </div>
 
+  <!-- NHÓM CHẮC CHẮN -->
+  <div class="mt-5 flex items-end justify-between">
+    <div><h2 class="text-[20px] font-black tracking-tight">✅ Nhóm chắc chắn<br>xếp được tài</h2><p class="text-[12px] text-[#66776e] mt-1">Các chuyến liên tiếp, khoảng trống &lt; 60 phút tự gộp thành 1 nhóm.</p></div>
+    <span id="groupCount" class="bg-[#00a651] text-white px-3 py-1.5 rounded-full text-[12px] font-black">0 nhóm</span>
+  </div>
+  <div id="groups" class="mt-3 space-y-3"></div>
+
   <!-- NEXT -->
-  <div class="card mt-4 p-4">
-    <div class="flex justify-between items-center">
+  <div class="glass mt-4 p-4">
+    <div class="flex justify-between items-center gap-2">
       <div>
         <p class="text-[12px] font-bold text-[#66776e]">CHUYẾN SẮP TỚI</p>
-        <p id="nextFlight" class="text-[20px] font-black">Đang tải...</p>
+        <p id="nextFlight" class="text-[18px] font-black leading-tight">Đang tải...</p>
         <p id="nextDetail" class="text-[13px] text-[#66776e]"></p>
       </div>
-      <div class="text-right">
-        <p class="text-[11px] font-bold text-[#66776e]">CHỤP TÀI LÚC</p>
-        <p id="nextPhoto" class="text-[20px] font-black text-[#b77900]">--:--</p>
+      <div class="text-right flex-none">
+        <p class="text-[11px] font-bold text-[#66776e]">📸 CHỤP TÀI LÚC</p>
+        <p id="nextPhoto" class="text-[22px] font-black text-[#b77900]">--:--</p>
       </div>
     </div>
   </div>
 
+  <!-- SEGMENTED -->
+  <div class="seg mt-4">
+    <button data-filter="certain" class="active">✅ Chắc chắn</button>
+    <button data-filter="all">Tất cả</button>
+    <button data-filter="risky">⚠️ Hên xui / Chụp lại</button>
+  </div>
+
   <!-- CALC -->
-  <div class="card mt-4 p-4">
+  <div class="glass mt-4 p-4">
     <h2 class="font-extrabold">⚡ Tính nhanh: Giữ bảng hay chụp lại?</h2>
     <div class="grid grid-cols-2 gap-2 mt-3">
-      <label class="text-[12px] font-bold">Hết khách lúc<input id="calcClear" type="time" value="16:15" class="w-full mt-1 border rounded-xl px-3 py-2 font-bold"></label>
-      <label class="text-[12px] font-bold">Chuyến tiếp theo<input id="calcNext" type="time" value="17:20" class="w-full mt-1 border rounded-xl px-3 py-2 font-bold"></label>
+      <label class="text-[12px] font-bold">Hết khách lúc<input id="calcClear" type="time" value="16:15" class="w-full mt-1 border rounded-2xl px-3 py-2.5 font-bold bg-white/80"></label>
+      <label class="text-[12px] font-bold">Chuyến tiếp theo<input id="calcNext" type="time" value="17:20" class="w-full mt-1 border rounded-2xl px-3 py-2.5 font-bold bg-white/80"></label>
     </div>
     <button id="calcBtn" class="btn mt-3 w-full bg-[#083d24] text-white">Tính ngay</button>
     <p id="calcOut" class="mt-2 text-center font-bold text-[14px]"></p>
@@ -79,31 +109,32 @@
   </div>
 
   <!-- PASTE -->
-  <div class="card mt-4 p-4">
+  <div class="glass mt-4 p-4">
     <h2 class="font-extrabold text-[15px]">📋 Dán giờ bay thật (khi proxy bị chặn)</h2>
     <p class="text-[12px] text-[#66776e] mt-1">Copy bảng từ Airportia / FlightAware rồi dán vào đây, bấm Cập nhật là app tự đọc.</p>
-    <textarea id="pasteBox" rows="3" placeholder="Dán bảng giờ bay vào đây... Ví dụ: VN1201 Hanoi 09:00 Landed" class="w-full mt-2 border rounded-xl p-3 text-[13px]"></textarea>
+    <textarea id="pasteBox" rows="3" placeholder="Dán bảng giờ bay vào đây... Ví dụ: VN1201 Hanoi 09:00 Landed" class="w-full mt-2 border rounded-2xl p-3 text-[13px] bg-white/80"></textarea>
     <button id="pasteBtn" class="btn mt-2 w-full bg-[#0066cc] text-white">Dán & Cập nhật</button>
     <p id="pasteOut" class="mt-2 text-[13px] font-bold"></p>
   </div>
 
   <!-- TIMELINE -->
   <h2 class="mt-5 text-[18px] font-extrabold">Timeline hôm nay — <span id="todayDate"></span></h2>
-  <p class="text-[12px] text-[#66776e]">Mở app là tự cập nhật. Bấm vào chuyến để xem giờ chụp / xuất phát.</p>
+  <p class="text-[12px] text-[#66776e]">Mở app là tự cập nhật. Bấm vào chuyến để đánh dấu đã hạ cánh / đang trễ.</p>
   <div id="list" class="mt-3 space-y-3"></div>
 
-  <div class="card mt-5 p-4">
+  <div class="glass mt-5 p-4">
     <h3 class="font-extrabold">Cách tính trong app</h3>
     <ul class="mt-2 text-[13px] text-[#4f6156] space-y-1">
       <li>• ATR72 (Đà Lạt, Côn Đảo, Phú Quốc): hạ cánh + 35 phút = hết khách.</li>
       <li>• A321 / A20N / A21N (Hà Nội, Đà Nẵng, Hải Phòng): hạ cánh + 60 phút = hết khách.</li>
       <li>• Khoảng trống = giờ hạ cánh tiếp theo − giờ hết khách dự kiến.</li>
       <li>• Chụp tài trước hạ cánh 30 phút. Xuất phát từ trung tâm trước hạ cánh 55 phút.</li>
+      <li>• Nhóm chắc chắn = chuỗi chuyến liên tiếp mà mọi khoảng trống đều &lt; 60 phút.</li>
     </ul>
   </div>
 
   <!-- FOOTER COMPANY -->
-  <div class="card mt-5 p-4 text-center">
+  <div class="glass mt-5 p-4 text-center">
     <h3 class="font-black text-[16px]">CÔNG TY TNHH LAL SOLUTION</h3>
     <p class="text-[13px] mt-1">Đại diện: Giám đốc Giàng A Hùng</p>
     <p class="text-[13px]">Website: <b>m.lal.vn</b> • Hotline: <b>0912 824 468</b></p>
@@ -116,9 +147,9 @@
 </div>
 
 <!-- FLOATING CONTACT -->
-<div class="fab" style="bottom:16px">
-  <a href="tel:+84912824468" style="background:#00a651;color:#fff">📞 Gọi 0912824468</a>
-  <a href="https://zalo.me/0912824468" target="_blank" style="background:#0068ff;color:#fff">💬 Zalo nhanh</a>
+<div class="fab">
+  <a href="tel:+84912824468" style="background:rgba(0,166,81,.95);color:#fff">📞 Gọi 0912824468</a>
+  <a href="https://zalo.me/0912824468" target="_blank" style="background:rgba(0,104,255,.95);color:#fff">💬 Zalo nhanh</a>
 </div>
 
 <script>
@@ -136,42 +167,86 @@ let flights = [
 ];
 let auto = true;
 let timer = null;
+let curFilter = 'certain';
 const toMin = t => { const [h,m]=t.split(':').map(Number); return h*60+m; };
 const fmt = m => { m=((m%1440)+1440)%1440; return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'); };
 const addMin = (t,d)=>fmt(toMin(t)+d);
 const clearOffset = a => a==='ATR72'?35:60;
 const clearTime = f => addMin(f.landing, clearOffset(f.aircraft));
+const gapToNext = (sorted,i)=> i<sorted.length-1 ? toMin(sorted[i+1].landing)-toMin(clearTime(sorted[i])) : null;
 
-function render(){
+function buildGroups(sorted){
+  const groups=[]; let cur=[];
+  sorted.forEach((f,i)=>{
+    cur.push(f);
+    const gap=gapToNext(sorted,i);
+    if(gap===null || gap>=60){ groups.push([...cur]); cur=[]; }
+  });
+  return groups;
+}
+function renderGroups(){
   const sorted=[...flights].sort((a,b)=>toMin(a.landing)-toMin(b.landing));
-  const now = new Date();
-  const nowMin = now.getHours()*60+now.getMinutes();
+  const groups=buildGroups(sorted);
+  const certGroups=groups.filter(g=>g.length>=2);
+  document.getElementById('groupCount').textContent=certGroups.length+' nhóm • '+certGroups.reduce((s,g)=>s+g.length,0)+' chuyến';
+  if(certGroups.length===0){
+    document.getElementById('groups').innerHTML=`<div class="glass p-4 text-center text-[13px] text-[#66776e]">Hôm nay chưa có nhóm chắc chắn (cần ít nhất 2 chuyến liên tiếp, khoảng trống &lt; 60 phút).<br>Xem Timeline bên dưới để chọn chuyến lẻ.</div>`;
+    return;
+  }
+  document.getElementById('groups').innerHTML=certGroups.map((g,idx)=>{
+    const first=g[0], last=g[g.length-1];
+    const holdMin=toMin(clearTime(last))-toMin(clearTime(first));
+    const list=g.map(f=>`<div class="flex justify-between py-1.5 border-b border-white/20 last:border-0"><span class="font-bold">${f.code} • ${f.origin}</span><span>Hạ cánh <b>${f.landing}</b> • Hết khách ${clearTime(f)}</span></div>`).join('');
+    return `<div class="group-cert">
+      <div class="flex justify-between items-start gap-2"><div><p class="text-[11px] font-extrabold opacity-80">NHÓM ${idx+1} • CHẮC CHẮN XẾP ĐƯỢC TÀI</p><p class="text-[22px] font-black mt-1">${first.landing} — ${last.landing}</p><p class="text-[13px] opacity-90">${g.length} chuyến • Giữ bảng liên tục • Hết khách cuối ${clearTime(last)}</p></div><span class="bg-white text-[#006b33] px-3 py-1.5 rounded-full text-[11px] font-black flex-none">GIỮ BẢNG</span></div>
+      <div class="mt-3 bg-white/15 rounded-2xl p-3 grid grid-cols-2 gap-2 text-center">
+        <div><p class="text-[11px] opacity-80">📸 CHỤP TÀI ĐẦU TIÊN</p><p class="font-black text-[18px]">${addMin(first.landing,-30)}</p></div>
+        <div><p class="text-[11px] opacity-80">🚕 XUẤT PHÁT TỪ TRUNG TÂM</p><p class="font-black text-[18px]">${addMin(first.landing,-55)}</p></div>
+      </div>
+      <div class="mt-3 bg-black/15 rounded-2xl p-3 text-[13px]">${list}</div>
+      <p class="mt-2 text-[12px] opacity-90">👉 Lên sân bay chụp tài lúc ${addMin(first.landing,-30)}, xong ở lại chờ, không cần chụp lại giữa các chuyến trong nhóm.</p>
+    </div>`;
+  }).join('');
+}
+function render(){
+  renderGroups();
+  const sorted=[...flights].sort((a,b)=>toMin(a.landing)-toMin(b.landing));
+  const now = new Date(); const nowMin = now.getHours()*60+now.getMinutes();
   const next = sorted.find(f=>!f.landed && toMin(f.landing)>nowMin) || sorted.find(f=>!f.landed);
   if(next){
     document.getElementById('nextFlight').textContent = next.code+' • Từ '+next.origin+' • Hạ cánh '+next.landing;
     document.getElementById('nextDetail').textContent = (next.delayed?'ĐANG TRỄ • ':'')+'Hết khách dự kiến '+clearTime(next);
     document.getElementById('nextPhoto').textContent = addMin(next.landing,-30);
   }
-  document.getElementById('list').innerHTML = sorted.map((f,i)=>{
-    const nxt=sorted[i+1];
-    const gap = nxt ? toMin(nxt.landing)-toMin(clearTime(f)) : null;
+  const groups=buildGroups(sorted);
+  const certCodes=new Set(groups.filter(g=>g.length>=2).flat().map(f=>f.code));
+  let filtered=sorted;
+  if(curFilter==='certain') filtered=sorted.filter(f=>certCodes.has(f.code));
+  if(curFilter==='risky') filtered=sorted.filter(f=>!certCodes.has(f.code));
+  if(filtered.length===0){
+    document.getElementById('list').innerHTML=`<div class="glass p-4 text-center text-[13px] text-[#66776e]">Không có chuyến nào trong mục này. Bấm "Tất cả" để xem hết.</div>`;
+    return;
+  }
+  document.getElementById('list').innerHTML = filtered.map(f=>{
+    const idx=sorted.indexOf(f); const gap=gapToNext(sorted,idx);
     let badge='CHUYẾN CUỐI', cls='bg-[#e5f7ec] text-[#0a6b33]';
     if(gap!==null){ if(gap<60){badge='GIỮ BẢNG';cls='bg-[#0a9e4d] text-white';} else if(gap<=80){badge='HÊN XUI';cls='bg-[#ffc300] text-[#3b2a00]';} else {badge='CHỤP LẠI';cls='bg-[#e5383b] text-white';} }
     const past = f.landed || toMin(f.landing)<nowMin;
-    return `<div class="card p-4 ${past?'opacity-60':''}">
+    const inCert=certCodes.has(f.code);
+    return `<div class="glass p-4 ${past?'opacity-60':''}">
       <div class="flex justify-between gap-2">
-        <div><div class="flex gap-1 flex-wrap items-center"><b class="text-[17px]">${f.code}</b><span class="bg-[#e5f7ec] px-2 py-0.5 rounded-full text-[11px] font-extrabold text-[#006b33]">${f.aircraft}</span>${f.delayed?'<span class="bg-[#fff3bf] px-2 py-0.5 rounded-full text-[11px] font-extrabold">ĐANG TRỄ</span>':''}${f.landed?'<span class="bg-[#eef4ef] px-2 py-0.5 rounded-full text-[11px] font-bold">ĐÃ HẠ CÁNH</span>':''}</div><p class="text-[13px] text-[#66776e]">Từ ${f.origin}</p></div>
+        <div><div class="flex gap-1 flex-wrap items-center"><b class="text-[17px]">${f.code}</b><span class="chip bg-[#e5f7ec] text-[#006b33]">${f.aircraft}</span>${inCert?'<span class="chip bg-[#00a651] text-white">TRONG NHÓM CHẮC CHẮN</span>':''}${f.delayed?'<span class="chip bg-[#fff3bf] text-[#3b2a00]">ĐANG TRỄ</span>':''}${f.landed?'<span class="chip bg-[#eef4ef] text-[#333]">ĐÃ HẠ CÁNH</span>':''}</div><p class="text-[13px] text-[#66776e]">Từ ${f.origin}</p></div>
         <span class="h-fit px-2.5 py-1.5 rounded-full text-[11px] font-black ${cls}">${badge}</span>
       </div>
       <div class="grid grid-cols-3 gap-2 text-center mt-3">
-        <div class="bg-[#f2f7f2] rounded-2xl p-2"><p class="text-[10px] font-bold text-[#66776e]">HẠ CÁNH</p><p class="font-black">${f.landing}</p></div>
+        <div class="bg-white/70 rounded-2xl p-2"><p class="text-[10px] font-bold text-[#66776e]">HẠ CÁNH</p><p class="font-black">${f.landing}</p></div>
         <div class="bg-[#fff8d6] rounded-2xl p-2"><p class="text-[10px] font-bold text-[#66776e]">📸 CHỤP TÀI</p><p class="font-black">${addMin(f.landing,-30)}</p></div>
         <div class="bg-[#eef6ff] rounded-2xl p-2"><p class="text-[10px] font-bold text-[#66776e]">🚕 XUẤT PHÁT</p><p class="font-black">${addMin(f.landing,-55)}</p></div>
       </div>
       <p class="mt-2 text-[12px] text-[#4f6156]">Hết khách dự kiến: <b>${clearTime(f)}</b> • Khoảng trống: <b>${gap===null?'—':gap+' phút'}</b></p>
       <div class="flex gap-2 mt-2">
-        <button onclick="toggleLanded('${f.code}')" class="flex-1 bg-[#eef4ef] rounded-xl py-2 text-[12px] font-bold">${f.landed?'Đã hạ cánh ✓':'Đã hạ cánh'}</button>
-        <button onclick="toggleDelayed('${f.code}')" class="flex-1 bg-[#eef4ef] rounded-xl py-2 text-[12px] font-bold">${f.delayed?'Đang trễ !':'Đánh dấu trễ'}</button>
+        <button onclick="toggleLanded('${f.code}')" class="flex-1 bg-white/80 rounded-2xl py-2.5 text-[12px] font-bold">${f.landed?'Đã hạ cánh ✓':'Đã hạ cánh'}</button>
+        <button onclick="toggleDelayed('${f.code}')" class="flex-1 bg-white/80 rounded-2xl py-2.5 text-[12px] font-bold">${f.delayed?'Đang trễ !':'Đánh dấu trễ'}</button>
       </div>
     </div>`;
   }).join('');
@@ -180,7 +255,6 @@ function toggleLanded(code){ const f=flights.find(x=>x.code===code); if(f){f.lan
 function toggleDelayed(code){ const f=flights.find(x=>x.code===code); if(f){f.delayed=!f.delayed; save(); render();} }
 function save(){ try{localStorage.setItem('xep-tai-v1', JSON.stringify(flights));}catch(e){} }
 function load(){ try{ const r=localStorage.getItem('xep-tai-v1'); if(r){ const arr=JSON.parse(r); if(Array.isArray(arr)&&arr.length) flights=arr; } }catch(e){} }
-
 function parseRowsFromHtml(html){
   const doc=new DOMParser().parseFromString(html,'text/html');
   const seen=new Map();
@@ -287,6 +361,13 @@ document.getElementById('toggle').onclick=()=>{
   startAuto();
 };
 document.getElementById('refreshBtn').onclick=fetchLive;
+document.querySelectorAll('.seg button').forEach(b=>{
+  b.onclick=()=>{
+    document.querySelectorAll('.seg button').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    curFilter=b.dataset.filter; render();
+  };
+});
 document.getElementById('pasteBtn').onclick=()=>{
   const txt=document.getElementById('pasteBox').value||'';
   const rows=parseRowsFromText(txt);
@@ -308,8 +389,8 @@ document.getElementById('calcBtn').onclick=()=>{
   else if(gap<=80){ out.textContent=`Khoảng trống ${gap} phút → HÊN XUI, xem delay / hành lý.`; out.style.color='#8a6d00'; }
   else { out.textContent=`Khoảng trống ${gap} phút → CHỤP LẠI, chỉ giữ 2 tài trên bãi.`; out.style.color='#c81e1e'; }
 };
-setInterval(()=>{ document.getElementById('clock').textContent=new Date().toLocaleTimeString('vi-VN'); },1000);
-document.getElementById('clock').textContent=new Date().toLocaleTimeString('vi-VN');
+function tick(){ const t=new Date().toLocaleTimeString('vi-VN'); document.getElementById('clock').textContent=t; document.getElementById('clockIsland').textContent=t; }
+setInterval(tick,1000); tick();
 document.getElementById('todayDate').textContent=new Intl.DateTimeFormat('vi-VN',{day:'2-digit',month:'2-digit',year:'numeric',timeZone:'Asia/Ho_Chi_Minh'}).format(new Date());
 load(); render(); startAuto(); fetchLive();
 </script>
