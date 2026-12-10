@@ -1,11 +1,10 @@
 <!doctype html>
 <html lang="vi">
 <head>
-<!-- FIX DEPLOY: file này phải nằm ở gốc repo, tên đúng là index.html, không để trong thư mục con, không up file .zip -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Xếp Tài Taxi Xanh — Sân Bay Cần Thơ</title>
-<meta name="description" content="Xếp Tài Taxi Xanh - Sân bay Cần Thơ. Tự động cập nhật giờ hạ cánh thật.">
+<meta name="description" content="Xếp Tài Taxi Xanh - Sân bay Cần Thơ. Tự động cập nhật giờ hạ cánh thật. Phát hành bởi CÔNG TY TNHH LAL SOLUTION - m.lal.vn">
 <meta name="theme-color" content="#00a651">
 <script src="https://cdn.tailwindcss.com"></script>
 <style>
@@ -16,10 +15,12 @@
   .toggle.off{background:#cbd5cf}
   .toggle::after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;background:#fff;border-radius:50%;transition:.2s}
   .toggle.off::after{left:25px}
+  .fab{position:fixed;right:12px;z-index:50;display:flex;flex-direction:column;gap:8px}
+  .fab a{display:flex;align-items:center;gap:8px;padding:12px 14px;border-radius:999px;font-weight:900;font-size:14px;box-shadow:0 6px 18px rgba(0,0,0,.22);text-decoration:none}
 </style>
 </head>
 <body>
-<div class="max-w-[520px] mx-auto px-3 pb-10">
+<div class="max-w-[520px] mx-auto px-3 pb-28">
   <!-- HEADER -->
   <div class="mt-3 rounded-[24px] bg-[#00a651] text-white p-5 shadow">
     <div class="flex items-center justify-between">
@@ -28,6 +29,7 @@
     </div>
     <h1 class="mt-3 text-[28px] leading-[1.05] font-black">Xếp Tài Taxi Xanh</h1>
     <p class="mt-1 text-[13px] font-bold text-[#d6f2e2]">Sân Bay Cần Thơ (VCA) • Tự động cập nhật giờ bay thật</p>
+    <p class="mt-1 text-[12px] text-white/90">m.lal.vn • Phát hành bởi CÔNG TY TNHH LAL SOLUTION</p>
     <div class="mt-4 bg-white/15 rounded-2xl p-3 flex items-center justify-between gap-2">
       <div>
         <p class="text-[12px] opacity-90">Tự động cập nhật</p>
@@ -38,6 +40,15 @@
       <div id="toggle" class="toggle" title="Bật / Tắt tự động"></div>
     </div>
     <button id="refreshBtn" class="btn mt-3 w-full bg-white text-[#083d24]">↻ Cập nhật ngay</button>
+  </div>
+
+  <!-- KIỂM TRA DỮ LIỆU THẬT -->
+  <div class="card mt-4 p-4">
+    <h2 class="font-extrabold text-[15px]">🔍 Kiểm tra dữ liệu thật</h2>
+    <p class="text-[13px] text-[#4f6156] mt-1">Nguồn đang dùng: <b id="dbgSource">Chưa lấy</b></p>
+    <p class="text-[13px] text-[#4f6156]">Số chuyến tìm được: <b id="dbgCount">0</b></p>
+    <p class="text-[13px] text-[#4f6156]">Lỗi gần nhất: <b id="dbgError">Không có</b></p>
+    <p class="text-[12px] text-[#66776e] mt-1">Nếu hiện ✓ là đã lấy được giờ thật. Nếu hiện ✗ thì dùng ô Dán giờ bay bên dưới.</p>
   </div>
 
   <!-- NEXT -->
@@ -67,6 +78,15 @@
     <p class="mt-1 text-[12px] text-[#66776e] text-center">ATR72 hết khách sau 35' • A321/A20N/A21N sau 60' • Khoảng trống &lt; 60' = GIỮ BẢNG</p>
   </div>
 
+  <!-- PASTE -->
+  <div class="card mt-4 p-4">
+    <h2 class="font-extrabold text-[15px]">📋 Dán giờ bay thật (khi proxy bị chặn)</h2>
+    <p class="text-[12px] text-[#66776e] mt-1">Copy bảng từ Airportia / FlightAware rồi dán vào đây, bấm Cập nhật là app tự đọc.</p>
+    <textarea id="pasteBox" rows="3" placeholder="Dán bảng giờ bay vào đây... Ví dụ: VN1201 Hanoi 09:00 Landed" class="w-full mt-2 border rounded-xl p-3 text-[13px]"></textarea>
+    <button id="pasteBtn" class="btn mt-2 w-full bg-[#0066cc] text-white">Dán & Cập nhật</button>
+    <p id="pasteOut" class="mt-2 text-[13px] font-bold"></p>
+  </div>
+
   <!-- TIMELINE -->
   <h2 class="mt-5 text-[18px] font-extrabold">Timeline hôm nay — <span id="todayDate"></span></h2>
   <p class="text-[12px] text-[#66776e]">Mở app là tự cập nhật. Bấm vào chuyến để xem giờ chụp / xuất phát.</p>
@@ -81,7 +101,24 @@
       <li>• Chụp tài trước hạ cánh 30 phút. Xuất phát từ trung tâm trước hạ cánh 55 phút.</li>
     </ul>
   </div>
-  <p class="mt-4 text-center text-[11px] text-[#8aa396]">Xếp Tài Taxi Xanh • Sân bay Cần Thơ (VCA) • Tự động cập nhật giờ bay thật</p>
+
+  <!-- FOOTER COMPANY -->
+  <div class="card mt-5 p-4 text-center">
+    <h3 class="font-black text-[16px]">CÔNG TY TNHH LAL SOLUTION</h3>
+    <p class="text-[13px] mt-1">Đại diện: Giám đốc Giàng A Hùng</p>
+    <p class="text-[13px]">Website: <b>m.lal.vn</b> • Hotline: <b>0912 824 468</b></p>
+    <div class="flex gap-2 mt-3">
+      <a href="tel:+84912824468" class="btn flex-1 bg-[#00a651] text-white text-center">📞 Gọi 0912824468</a>
+      <a href="https://zalo.me/0912824468" target="_blank" class="btn flex-1 bg-[#0068ff] text-white text-center">💬 Zalo</a>
+    </div>
+  </div>
+  <p class="mt-4 text-center text-[11px] text-[#8aa396]">Xếp Tài Taxi Xanh • Sân bay Cần Thơ (VCA) • Tự động cập nhật giờ bay thật • m.lal.vn</p>
+</div>
+
+<!-- FLOATING CONTACT -->
+<div class="fab" style="bottom:16px">
+  <a href="tel:+84912824468" style="background:#00a651;color:#fff">📞 Gọi 0912824468</a>
+  <a href="https://zalo.me/0912824468" target="_blank" style="background:#0068ff;color:#fff">💬 Zalo nhanh</a>
 </div>
 
 <script>
@@ -144,48 +181,100 @@ function toggleDelayed(code){ const f=flights.find(x=>x.code===code); if(f){f.de
 function save(){ try{localStorage.setItem('xep-tai-v1', JSON.stringify(flights));}catch(e){} }
 function load(){ try{ const r=localStorage.getItem('xep-tai-v1'); if(r){ const arr=JSON.parse(r); if(Array.isArray(arr)&&arr.length) flights=arr; } }catch(e){} }
 
+function parseRowsFromHtml(html){
+  const doc=new DOMParser().parseFromString(html,'text/html');
+  const seen=new Map();
+  doc.querySelectorAll('tr').forEach(row=>{
+    const cells=[...row.querySelectorAll('th,td')].map(c=>(c.textContent||'').replace(/\s+/g,' ').trim()).filter(Boolean);
+    if(cells.length<2) return;
+    const joined=cells.join(' | ');
+    const m=joined.match(/\b(VN|VJ|QH|BL)\s?(\d{2,4})\b/i); if(!m) return;
+    const code=m[1].toUpperCase()+m[2];
+    let landing='';
+    for(const c of cells){ const mm=c.match(/(\d{1,2}):(\d{2})/); if(mm){landing=mm[1].padStart(2,'0')+':'+mm[2]; break;} }
+    if(!landing) return;
+    const low=joined.toLowerCase();
+    const landed=low.includes('landed')||low.includes('arrived');
+    const delayed=low.includes('delay')||low.includes('late');
+    let origin='Cần Thơ';
+    for(const c of cells){ if(/^\d{1,2}:\d{2}/.test(c)) continue; if(['landed','arrived','delayed','scheduled','en-route','flight','from'].some(w=>c.toLowerCase().includes(w))) continue; if(c.length>=2&&c.length<=40){origin=c; break;} }
+    if(!seen.has(code)) seen.set(code,{code,origin,landing,landed,delayed});
+  });
+  return [...seen.values()];
+}
+function parseRowsFromText(text){
+  const lines=text.split(/\n/);
+  const seen=new Map();
+  lines.forEach(line=>{
+    const m=line.match(/\b(VN|VJ|QH|BL)\s?(\d{2,4})\b/i); if(!m) return;
+    const code=m[1].toUpperCase()+m[2];
+    const tm=line.match(/(\d{1,2}):(\d{2})/); if(!tm) return;
+    const landing=tm[1].padStart(2,'0')+':'+tm[2];
+    const low=line.toLowerCase();
+    const landed=low.includes('landed')||low.includes('arrived')||low.includes('đã hạ');
+    const delayed=low.includes('delay')||low.includes('late')||low.includes('trễ');
+    seen.set(code,{code,origin:'Cần Thơ',landing,landed,delayed});
+  });
+  return [...seen.values()];
+}
+function mergeLive(live){
+  const map=new Map(flights.map(f=>[f.code,f]));
+  live.forEach(l=>{
+    const old=map.get(l.code);
+    if(old) map.set(l.code,{...old,origin:l.origin||old.origin,landing:l.landing,landed:l.landed,delayed:l.delayed});
+    else map.set(l.code,{code:l.code,origin:l.origin,landing:l.landing,aircraft:/Côn Đảo|Phú Quốc|Đà Lạt/i.test(l.origin)?'ATR72':'A321',landed:l.landed,delayed:l.delayed});
+  });
+  flights=[...map.values()].sort((a,b)=>toMin(a.landing)-toMin(b.landing));
+  save(); render();
+}
+async function fetchViaProxy(proxyFn, url){
+  const full = proxyFn(url);
+  const controller = new AbortController();
+  const t = setTimeout(()=>controller.abort(), 15000);
+  try{
+    const res = await fetch(full, {signal: controller.signal});
+    if(!res.ok) throw new Error('HTTP '+res.status);
+    return await res.text();
+  } finally { clearTimeout(t); }
+}
 async function fetchLive(){
   const st=document.getElementById('fetchStatus');
+  const dbgSource=document.getElementById('dbgSource');
+  const dbgCount=document.getElementById('dbgCount');
+  const dbgError=document.getElementById('dbgError');
   st.textContent='Đang lấy giờ thật...'; st.style.color='#0a6b33';
-  try{
-    const url='https://api.allorigins.win/raw?url='+encodeURIComponent('https://www.airportia.com/vietnam/tra-noc-airport/arrivals/');
-    const res=await fetch(url); if(!res.ok) throw new Error('proxy lỗi');
-    const html=await res.text();
-    const doc=new DOMParser().parseFromString(html,'text/html');
-    const seen=new Map();
-    doc.querySelectorAll('tr').forEach(row=>{
-      const cells=[...row.querySelectorAll('th,td')].map(c=>(c.textContent||'').replace(/\s+/g,' ').trim()).filter(Boolean);
-      if(cells.length<2) return;
-      const joined=cells.join(' | ');
-      const m=joined.match(/\b(VN|VJ|QH|BL)\s?(\d{2,4})\b/i); if(!m) return;
-      const code=m[1].toUpperCase()+m[2];
-      let landing='';
-      for(const c of cells){ const mm=c.match(/(\d{1,2}):(\d{2})/); if(mm){landing=mm[1].padStart(2,'0')+':'+mm[2]; break;} }
-      if(!landing) return;
-      const low=joined.toLowerCase();
-      const landed=low.includes('landed')||low.includes('arrived');
-      const delayed=low.includes('delay')||low.includes('late');
-      let origin='Cần Thơ';
-      for(const c of cells){ if(/^\d{1,2}:\d{2}/.test(c)) continue; if(['landed','arrived','delayed','scheduled','en-route','flight','from'].some(w=>c.toLowerCase().includes(w))) continue; if(c.length>=2&&c.length<=40){origin=c; break;} }
-      if(!seen.has(code)) seen.set(code,{code,origin,landing,landed,delayed});
-    });
-    const live=[...seen.values()];
-    if(live.length===0) throw new Error('Không parse được');
-    // merge
-    const map=new Map(flights.map(f=>[f.code,f]));
-    live.forEach(l=>{
-      const old=map.get(l.code);
-      if(old) map.set(l.code,{...old,origin:l.origin||old.origin,landing:l.landing,landed:l.landed,delayed:l.delayed});
-      else map.set(l.code,{code:l.code,origin:l.origin,landing:l.landing,aircraft:/Côn Đảo|Phú Quốc|Đà Lạt/i.test(l.origin)?'ATR72':'A321',landed:l.landed,delayed:l.delayed});
-    });
-    flights=[...map.values()].sort((a,b)=>toMin(a.landing)-toMin(b.landing));
-    save(); render();
-    const now=new Date();
-    document.getElementById('lastUpdate').textContent='Cập nhật lần cuối: '+now.toLocaleTimeString('vi-VN');
-    st.textContent='✓ Đã cập nhật giờ thật'; st.style.color='#0a6b33';
-  }catch(e){
-    st.textContent='Không lấy được giờ thật, đang hiển thị giờ đã lưu.'; st.style.color='#c81e1e';
+  const proxies=[
+    (u)=>'https://api.allorigins.win/raw?url='+encodeURIComponent(u),
+    (u)=>'https://corsproxy.io/?url='+encodeURIComponent(u),
+    (u)=>'https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(u),
+  ];
+  const sources=[
+    {name:'Airportia', url:'https://www.airportia.com/vietnam/tra-noc-airport/arrivals/'},
+    {name:'FlightAware', url:'https://www.flightaware.com/live/airport/VVCT'},
+  ];
+  let lastErr='Không có';
+  for(const src of sources){
+    for(let pi=0; pi<proxies.length; pi++){
+      try{
+        const html = await fetchViaProxy(proxies[pi], src.url);
+        const rows = parseRowsFromHtml(html);
+        if(rows.length>0){
+          mergeLive(rows);
+          const now=new Date();
+          document.getElementById('lastUpdate').textContent='Cập nhật lần cuối: '+now.toLocaleTimeString('vi-VN');
+          st.textContent='✓ Đã lấy được giờ thật từ '+src.name+' - tìm thấy '+rows.length+' chuyến'; st.style.color='#0a6b33';
+          dbgSource.textContent=src.name+' (proxy '+(pi+1)+')';
+          dbgCount.textContent=rows.length;
+          dbgError.textContent='Không có';
+          return;
+        } else { lastErr = src.name+' proxy '+(pi+1)+' không parse được'; }
+      }catch(e){ lastErr = src.name+' proxy '+(pi+1)+': '+(e.message||e); }
+    }
   }
+  st.textContent='✗ Chưa lấy được giờ thật: '+lastErr+'. Đang hiển thị giờ đã lưu.'; st.style.color='#c81e1e';
+  dbgSource.textContent='Chưa lấy được';
+  dbgError.textContent=lastErr;
+  document.getElementById('lastUpdate').textContent='Cập nhật lần cuối: thử lúc '+new Date().toLocaleTimeString('vi-VN')+' (lỗi)';
 }
 function startAuto(){
   if(timer) clearInterval(timer);
@@ -198,6 +287,17 @@ document.getElementById('toggle').onclick=()=>{
   startAuto();
 };
 document.getElementById('refreshBtn').onclick=fetchLive;
+document.getElementById('pasteBtn').onclick=()=>{
+  const txt=document.getElementById('pasteBox').value||'';
+  const rows=parseRowsFromText(txt);
+  const out=document.getElementById('pasteOut');
+  if(rows.length===0){ out.textContent='Chưa đọc được chuyến nào, kiểm tra lại nội dung dán.'; out.style.color='#c81e1e'; return; }
+  mergeLive(rows);
+  out.textContent='✓ Đã cập nhật '+rows.length+' chuyến từ nội dung dán.'; out.style.color='#0a6b33';
+  document.getElementById('lastUpdate').textContent='Cập nhật lần cuối: '+new Date().toLocaleTimeString('vi-VN')+' (dán tay)';
+  document.getElementById('dbgSource').textContent='Dán tay';
+  document.getElementById('dbgCount').textContent=rows.length;
+};
 document.getElementById('calcBtn').onclick=()=>{
   const clear=document.getElementById('calcClear').value;
   const nxt=document.getElementById('calcNext').value;
